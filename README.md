@@ -1,2 +1,2 @@
-﻿# Student-Information-Management-System-SIMS_web
+﻿# Student Information Management System SIMS_web
 
