@@ -1,0 +1,437 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+:root {
+  --sims-primary: #1e293b;
+  --sims-primary-dark: #0f172a;
+  --sims-primary-light: #334155;
+  --sims-accent: #0d9488;
+  --sims-accent-hover: #0f766e;
+  --sims-accent-medium: #14b8a6;
+  --sims-accent-light: #ccfbf1;
+  --sims-accent-soft: #f0fdfa;
+  --sims-bg: #f8fafc;
+  --sims-card-bg: #ffffff;
+  --sims-border: #e2e8f0;
+  --sims-text-main: #1e293b;
+  --sims-text-muted: #64748b;
+  --bs-primary: #0d9488;
+  --bs-primary-rgb: 13, 148, 136;
+  --bs-primary-text-emphasis: #0f766e;
+  --bs-primary-bg-subtle: #f0fdfa;
+  --bs-primary-border-subtle: #99f6e4;
+  --bs-info: #14b8a6;
+  --bs-info-rgb: 20, 184, 166;
+  --bs-info-text-emphasis: #0f766e;
+  --bs-info-bg-subtle: #f0fdfa;
+  --bs-info-border-subtle: #99f6e4;
+  --bs-link-color: #0d9488;
+  --bs-link-color-rgb: 13, 148, 136;
+  --bs-link-hover-color: #0f766e;
+  --bs-link-hover-color-rgb: 15, 118, 110;
+  --bs-focus-ring-color: rgba(20, 184, 166, 0.25);
+  --sims-sidebar-width: 260px;
+  --sims-sidebar-collapsed: 78px;
+  --sims-radius: 12px;
+  --sims-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --sims-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --sims-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --sims-transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--sims-bg);
+  color: var(--sims-text-main);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Card Styles */
+.sims-card {
+  background: var(--sims-card-bg);
+  border: 1px solid var(--sims-border);
+  border-radius: var(--sims-radius);
+  box-shadow: var(--sims-shadow-sm);
+  transition: var(--sims-transition);
+}
+
+.sims-card:hover {
+  box-shadow: var(--sims-shadow);
+}
+
+/* Custom Buttons */
+.btn-sims-primary {
+  background-color: var(--sims-accent);
+  border-color: var(--sims-accent);
+  color: #ffffff;
+  font-weight: 500;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  transition: var(--sims-transition);
+}
+
+.btn-sims-primary:hover, .btn-sims-primary:focus {
+  background-color: var(--sims-accent-hover);
+  border-color: var(--sims-accent-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-sims-primary:active {
+  transform: scale(0.98);
+}
+
+/* Badges */
+.badge-role-admin {
+  background-color: #e2e8f0;
+  color: #334155;
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+}
+
+.badge-role-lecturer {
+  background-color: #ccfbf1;
+  color: #0f766e;
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+}
+
+.badge-role-student {
+  background-color: #ccfbf1;
+  color: #0f766e;
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+}
+
+/* App Layout */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-sidebar {
+  width: var(--sims-sidebar-width);
+  background-color: var(--sims-primary);
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1000;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.app-sidebar.collapsed {
+  width: var(--sims-sidebar-collapsed);
+}
+
+.sidebar-brand {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.sidebar-nav {
+  list-style: none;
+  padding: 1rem 0.75rem;
+  margin: 0;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.nav-item-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  color: #94a3b8;
+  text-decoration: none;
+  border-radius: 8px;
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+  transition: var(--sims-transition);
+}
+
+.nav-item-link:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.nav-item-link.active {
+  background-color: var(--sims-accent);
+  color: #ffffff;
+}
+
+.app-main {
+  flex: 1;
+  margin-left: var(--sims-sidebar-width);
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-main.sidebar-collapsed {
+  margin-left: var(--sims-sidebar-collapsed);
+}
+
+.top-navbar {
+  height: 64px;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--sims-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.page-content {
+  padding: 1.5rem;
+  flex: 1;
+}
+
+/* Tables */
+.sims-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.sims-table th {
+  background-color: #f1f5f9;
+  color: var(--sims-text-muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--sims-border);
+}
+
+.sims-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--sims-border);
+  vertical-align: middle;
+}
+
+.sims-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.timetable-grid {
+  min-width: 1120px;
+  table-layout: fixed;
+  width: 100%;
+}
+
+.timetable-grid .timetable-slot-column {
+  width: 130px;
+}
+
+.timetable-grid tbody td {
+  height: 116px;
+}
+
+.timetable-grid .timetable-session {
+  height: 100%;
+  white-space: normal;
+}
+
+/* Animations */
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Teal utility and theme classes */
+.bg-teal-600 {
+  background-color: #0d9488 !important;
+}
+
+.hover\:bg-teal-700:hover,
+.bg-teal-600:hover {
+  background-color: #0f766e !important;
+}
+
+.text-teal-600 {
+  color: #0d9488 !important;
+}
+
+.text-teal-700 {
+  color: #0f766e !important;
+}
+
+.border-teal-200 {
+  border-color: #99f6e4 !important;
+}
+
+.hover\:bg-teal-50:hover {
+  background-color: #f0fdfa !important;
+}
+
+.bg-teal-50 {
+  background-color: #f0fdfa !important;
+}
+
+.btn-outline-teal {
+  color: #0d9488;
+  border-color: #99f6e4;
+  background-color: transparent;
+  transition: var(--sims-transition);
+}
+
+.btn-outline-teal:hover,
+.btn-outline-teal:focus {
+  color: #0f766e;
+  background-color: #f0fdfa;
+  border-color: #5eead4;
+}
+
+.btn-teal {
+  background-color: #0d9488;
+  border-color: #0d9488;
+  color: #ffffff;
+  transition: var(--sims-transition);
+}
+
+.btn-teal:hover,
+.btn-teal:focus {
+  background-color: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+
+.focus\:ring-teal-500:focus,
+.form-control-teal:focus {
+  border-color: #0d9488 !important;
+  box-shadow: 0 0 0 0.25rem rgba(13, 148, 136, 0.25) !important;
+  outline: none !important;
+}
+
+.btn-primary {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: #0d9488;
+  --bs-btn-border-color: #0d9488;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #0f766e;
+  --bs-btn-hover-border-color: #0f766e;
+  --bs-btn-focus-shadow-rgb: 13, 148, 136;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #0f766e;
+  --bs-btn-active-border-color: #0f766e;
+  --bs-btn-disabled-color: #ffffff;
+  --bs-btn-disabled-bg: #0d9488;
+  --bs-btn-disabled-border-color: #0d9488;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #0d9488;
+  --bs-btn-border-color: #0d9488;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #0d9488;
+  --bs-btn-hover-border-color: #0d9488;
+  --bs-btn-focus-shadow-rgb: 13, 148, 136;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #0f766e;
+  --bs-btn-active-border-color: #0f766e;
+  --bs-btn-disabled-color: #0d9488;
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: #0d9488;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: #14b8a6;
+  box-shadow: 0 0 0 0.25rem rgba(20, 184, 166, 0.25);
+}
+
+input[type="date"] {
+  accent-color: #0d9488;
+}
+
+.form-check-input:checked,
+.form-check-input[type="checkbox"]:indeterminate {
+  background-color: #0d9488;
+  border-color: #0d9488;
+}
+
+.form-range::-webkit-slider-thumb {
+  background-color: #0d9488;
+}
+
+.form-range::-moz-range-thumb {
+  background-color: #0d9488;
+}
+
+.form-range:focus::-webkit-slider-thumb {
+  box-shadow: 0 0 0 1px #ffffff, 0 0 0 0.25rem rgba(20, 184, 166, 0.25);
+}
+
+.form-range:focus::-moz-range-thumb {
+  box-shadow: 0 0 0 1px #ffffff, 0 0 0 0.25rem rgba(20, 184, 166, 0.25);
+}
+
+.progress-bar,
+.nav-pills .nav-link.active,
+.list-group-item.active,
+.pagination .page-item.active .page-link {
+  background-color: #0d9488;
+  border-color: #0d9488;
+}
+
+.badge-primary {
+  background-color: #0d9488;
+  color: #ffffff;
+}
+
+.badge-info {
+  background-color: #f0fdfa;
+  color: #0f766e;
+}
+
+.dropdown-menu {
+  --bs-dropdown-link-active-bg: #0d9488;
+}
+
+.accordion {
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgba(20, 184, 166, 0.25);
+  --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230f766e' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+.btn-close {
+  --bs-btn-close-focus-shadow: 0 0 0 0.25rem rgba(20, 184, 166, 0.25);
+}
+
+.table-primary {
+  --bs-table-color: #0f766e;
+  --bs-table-bg: #f0fdfa;
+  --bs-table-border-color: #99f6e4;
+  --bs-table-striped-bg: #ccfbf1;
+  --bs-table-striped-color: #0f766e;
+  --bs-table-active-bg: #99f6e4;
+  --bs-table-active-color: #0f766e;
+  --bs-table-hover-bg: #ccfbf1;
+  --bs-table-hover-color: #0f766e;
+}
+

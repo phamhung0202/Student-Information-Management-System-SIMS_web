@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="SIMS.API/SIMS.API.csproj" />
+  <Project Path="SIMS.Application/SIMS.Application.csproj" />
+  <Project Path="SIMS.Core/SIMS.Core.csproj" />
+  <Project Path="SIMS.Infrastructure/SIMS.Infrastructure.csproj" />
+  <Project Path="SIMS.Tests/SIMS.Tests.csproj" />
+</Solution>

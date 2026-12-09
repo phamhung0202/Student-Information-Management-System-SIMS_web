@@ -1,0 +1,6 @@
+@SIMS.API_HostAddress = http://localhost:5080
+
+GET {{SIMS.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

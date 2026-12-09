@@ -1,0 +1,38 @@
+@baseUrl = http://localhost:5080
+@token = replace-with-a-role-appropriate-token
+@semesterId = 1
+@classId = 1
+@classCourseId = 1
+@sessionId = 1
+@studentId = 1
+
+### Today's sessions for a class (Admin or assigned Lecturer)
+GET {{baseUrl}}/api/schedules/today?semesterId={{semesterId}}&classId={{classId}}&classCourseId={{classCourseId}}
+Authorization: Bearer {{token}}
+
+### Session details (Admin or assigned Lecturer)
+GET {{baseUrl}}/api/schedules/{{sessionId}}
+Authorization: Bearer {{token}}
+
+### Class attendance summary (Admin or assigned Lecturer)
+GET {{baseUrl}}/api/schedules/attendance-summary?semesterId={{semesterId}}&classId={{classId}}
+Authorization: Bearer {{token}}
+
+### Current student's attendance summaries
+GET {{baseUrl}}/api/schedules/my-attendance-summary
+Authorization: Bearer {{token}}
+
+### Save attendance for today's session; past and future sessions return 400
+PUT {{baseUrl}}/api/schedules/{{sessionId}}/attendance
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "records": [
+    {
+      "studentId": {{studentId}},
+      "attended": false,
+      "absenceReason": "Medical appointment"
+    }
+  ]
+}
